@@ -1,16 +1,17 @@
-// app/Quiz.tsx
+// app/AI.tsx
 
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
-import { useTheme } from '../context/ThemeContext'; // 1. FIXED PATH (Out of 'app' to 'context')
 import { Ionicons } from '@expo/vector-icons';
-import CustomButton from '../components/CustomButton'; // FIXED PATH (Out of 'app' to 'components')
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { Dimensions, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import CustomButton from '../components/CustomButton';
+import { useTheme } from '../context/ThemeContext';
 
 // Define constants needed for layout 
 const { width } = Dimensions.get('window');
-const SPACING = 16; // 2. FIXED: Define SPACING variable
+const SPACING = 16;
 
-const QuizScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+const QuizScreen: React.FC = () => {
   const { theme } = useTheme();
   const [textInput, setTextInput] = useState('');
 
@@ -26,8 +27,7 @@ const QuizScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   };
   
   const handleBack = () => {
-    // This correctly navigates back to the previous screen (likely Homescreen in this flow)
-    navigation.goBack(); 
+    router.back();
   };
 
   return (
@@ -50,24 +50,33 @@ const QuizScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
         <View style={styles.inputSection}>
           <TextInput
             style={[styles.textInput, { 
-              backgroundColor: theme.colors.inputBg, 
+              backgroundColor: theme.colors.card, 
               color: theme.colors.text 
             }]}
-            placeholder="Type here..."
+            placeholder="Type here..........................................................................................."
             placeholderTextColor={theme.colors.subText}
             multiline
             value={textInput}
             onChangeText={setTextInput}
+            textAlignVertical="top"
           />
           <View style={styles.inputToolbar}>
             <View style={styles.toolbarLeft}>
-              <Ionicons name="add-circle-outline" size={24} color={theme.colors.subText} style={styles.iconMargin} />
-              <Ionicons name="image-outline" size={24} color={theme.colors.subText} style={styles.iconMargin} />
-              <Ionicons name="folder-open-outline" size={24} color={theme.colors.subText} />
+              <TouchableOpacity style={styles.toolbarIcon}>
+                <Ionicons name="add-circle-outline" size={28} color={theme.colors.text} />
+              </TouchableOpacity>
+              <TouchableOpacity style={styles.toolbarIcon}>
+                <Ionicons name="image-outline" size={28} color={theme.colors.text} />
+              </TouchableOpacity>
             </View>
-            <TouchableOpacity onPress={() => console.log('Send')}>
-              <Ionicons name="send" size={24} color={theme.colors.primary} />
-            </TouchableOpacity>
+            <View style={styles.toolbarRight}>
+              <TouchableOpacity style={styles.toolbarIcon}>
+                <Ionicons name="mic-outline" size={28} color={theme.colors.text} />
+              </TouchableOpacity>
+              <TouchableOpacity onPress={() => console.log('Send')}>
+                <Ionicons name="send" size={28} color={theme.colors.primary} />
+              </TouchableOpacity>
+            </View>
           </View>
         </View>
 
@@ -115,37 +124,50 @@ const styles = StyleSheet.create({
   },
   inputSection: {
     marginBottom: 40,
-    borderRadius: 10,
+    borderRadius: 15,
     overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   textInput: {
-    minHeight: 150,
-    padding: 15,
-    fontSize: 16,
+    minHeight: 200,
+    padding: 20,
+    fontSize: 15,
     textAlignVertical: 'top',
   },
   inputToolbar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    paddingHorizontal: 15,
-    paddingVertical: 10,
-    // Note: The toolbar background should match the input background in the UI
-    backgroundColor: '#4A4363', 
+    paddingHorizontal: 20,
+    paddingVertical: 15,
+    backgroundColor: 'rgba(255,255,255,0.05)', 
     borderTopWidth: 1,
-    borderTopColor: '#5B41A0',
+    borderTopColor: 'rgba(255,255,255,0.1)',
   },
   toolbarLeft: {
     flexDirection: 'row',
+    alignItems: 'center',
   },
-  iconMargin: {
-    marginRight: 15,
+  toolbarRight: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 15,
+  },
+  toolbarIcon: {
+    marginRight: 20,
   },
   quizButton: {
-    marginBottom: 10,
+    marginBottom: 15,
+    paddingVertical: 16,
+    borderRadius: 12,
   },
   randomButton: {
-    // No extra style needed, CustomButton handles spacing/styling
+    paddingVertical: 16,
+    borderRadius: 12,
   }
 });
 

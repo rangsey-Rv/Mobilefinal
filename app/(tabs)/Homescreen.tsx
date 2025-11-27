@@ -1,10 +1,10 @@
-// app/(tabs)/Homescreen.tsx (or app/Homescreen.tsx if you moved it)
+// app/(tabs)/Homescreen.tsx
 
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Dimensions } from 'react-native';
-// Note: Use the corrected path for useTheme here (e.g., '../context/ThemeContext' or '../../context/ThemeContext')
-import { useTheme } from '../context/ThemeContext'; 
-import { Ionicons } from '@expo/vector-icons'; 
+import { Dimensions, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { useTheme } from '../../context/ThemeContext';
 
 const { width } = Dimensions.get('window');
 
@@ -16,10 +16,11 @@ const CARD_WIDTH = (width - SPACING * 3) / 2; // For 2 courses per row
 // ... rest of the component code (CourseCard, FeatureButton, Homescreen)
 // ... rest of the component code
 
-const CourseCard: React.FC<{ title: string }> = ({ title }) => {
+const CourseCard: React.FC<{ title: string; color?: string }> = ({ title, color }) => {
   const { theme } = useTheme();
   return (
-    <TouchableOpacity style={[styles.courseCard, { backgroundColor: theme.colors.primary }]}>
+    <TouchableOpacity style={[styles.courseCard, { backgroundColor: color || theme.colors.primary }]}>
+      <Ionicons name="close-circle" size={20} color="white" style={styles.courseCardIcon} />
       <Text style={styles.courseText}>{title}</Text>
     </TouchableOpacity>
   );
@@ -45,14 +46,14 @@ const FeatureButton: React.FC<{ title: string; subtitle: string; icon: keyof typ
   );
 };
 
-const Homescreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+const Homescreen: React.FC = () => {
   const { theme } = useTheme();
 
-  // Navigation handlers (to be connected to actual screens/stacks)
-  const goToGenerate = () => navigation.navigate('Quiz', { screen: 'GenerateQuestion' });
-  const goToQuizTime = () => navigation.navigate('Quiz');
-  const goToCreateNote = () => navigation.navigate('Note'); // Assuming 'Note' is the creation screen
-  const goToReview = () => navigation.navigate('Review'); 
+  // Navigation handlers using Expo Router
+  const goToGenerate = () => router.push('/AI');
+  const goToQuizTime = () => router.push('/Quiz');
+  const goToCreateNote = () => router.push('/Note');
+  const goToReview = () => router.push('/ReviewNote'); 
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
@@ -98,13 +99,19 @@ const Homescreen: React.FC<{ navigation: any }> = ({ navigation }) => {
 
         {/* My Courses Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>My Courses</Text>
-          <Text style={styles.sectionSubtitle}>Total 4 courses</Text>
+          <View style={styles.sectionHeader}>
+            <View>
+              <Text style={styles.sectionTitle}>My Courses</Text>
+              <Text style={styles.sectionSubtitle}>Total: 4 courses</Text>
+            </View>
+            <TouchableOpacity>
+              <Ionicons name="create-outline" size={24} color={theme.colors.text} />
+            </TouchableOpacity>
+          </View>
           <View style={styles.coursesGrid}>
-            <CourseCard title="Intro to AI" />
-            <CourseCard title="Intro to AI" />
-            <CourseCard title="Intro to AI" />
-            <CourseCard title="Intro to AI" />
+            <CourseCard title="Intro to AI" color="#E75AB7" />
+            <CourseCard title="Intro to AI" color="#6FDB6F" />
+            <CourseCard title="Intro to AI" color="#7E69C7" />
           </View>
           <TouchableOpacity style={styles.addCourseButton}>
             <Text style={styles.addCourseText}>+ join new course</Text>
@@ -151,16 +158,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   avatarPlaceholder: {
-    width: 40,
-    height: 40,
-    borderRadius: 20,
-    backgroundColor: '#7E69C7', // Placeholder color
-    marginRight: 10,
+    width: 45,
+    height: 45,
+    borderRadius: 22.5,
+    backgroundColor: '#7E69C7',
+    marginRight: 12,
+    borderWidth: 2,
+    borderColor: 'rgba(255,255,255,0.2)',
   },
   welcomeText: {
-    fontSize: 18,
+    fontSize: 17,
     color: '#FFF',
-    fontWeight: '300',
+    fontWeight: '400',
   },
   featuresSection: {
     marginBottom: 30,
@@ -168,12 +177,20 @@ const styles = StyleSheet.create({
   featureButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    padding: 15,
-    borderRadius: 10,
-    marginBottom: 10,
+    padding: 18,
+    borderRadius: 15,
+    marginBottom: 12,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 3,
   },
   featureIconContainer: {
-    width: 40,
+    width: 50,
+    height: 50,
+    borderRadius: 12,
+    backgroundColor: 'rgba(255,255,255,0.1)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -182,52 +199,71 @@ const styles = StyleSheet.create({
     marginLeft: 15,
   },
   featureTitle: {
-    fontSize: 16,
-    fontWeight: '600',
+    fontSize: 17,
+    fontWeight: '700',
     color: '#FFF',
+    marginBottom: 4,
   },
   letGoButton: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 2,
+    backgroundColor: 'rgba(126, 105, 199, 0.8)',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+    borderRadius: 20,
+    alignSelf: 'flex-start',
   },
   letGoText: {
     color: '#FFF',
-    fontSize: 14,
-    marginRight: 5,
+    fontSize: 13,
+    fontWeight: '600',
+    marginRight: 4,
   },
   section: {
-    marginBottom: 20,
+    marginBottom: 30,
+  },
+  sectionHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    marginBottom: 15,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '700',
     color: '#FFF',
+    marginBottom: 4,
   },
   sectionSubtitle: {
-    fontSize: 14,
-    color: '#D1D1D1',
-    marginBottom: 10,
+    fontSize: 13,
+    color: '#A1A1A1',
   },
   coursesGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
-    marginBottom: 10,
+    marginBottom: 15,
   },
   courseCard: {
     width: CARD_WIDTH,
-    height: CARD_WIDTH * 0.7, 
-    borderRadius: 10,
+    height: CARD_WIDTH * 0.85, 
+    borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: SPACING,
+    position: 'relative',
+  },
+  courseCardIcon: {
+    position: 'absolute',
+    top: 8,
+    right: 8,
   },
   courseText: {
     color: '#FFF',
-    fontWeight: '600',
+    fontWeight: '700',
+    fontSize: 15,
     textAlign: 'center',
-    padding: 5,
+    padding: 10,
   },
   addCourseButton: {
     alignItems: 'center',
@@ -242,24 +278,27 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   deadlineCard: {
-    padding: 15,
-    borderRadius: 10,
-    marginBottom: 10,
+    padding: 18,
+    borderRadius: 12,
+    marginBottom: 12,
+    borderLeftWidth: 4,
+    borderLeftColor: '#7E69C7',
   },
   deadlineTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: '700',
     color: '#FFF',
+    marginBottom: 4,
   },
   deadlineSubtitle: {
-    fontSize: 14,
-    color: '#D1D1D1',
-    marginTop: 2,
+    fontSize: 13,
+    color: '#A1A1A1',
+    marginBottom: 8,
   },
   dueDate: {
     fontSize: 14,
+    fontWeight: '600',
     color: '#FFF',
-    marginTop: 5,
   }
 });
 

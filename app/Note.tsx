@@ -1,12 +1,13 @@
 // app/Note.tsx (Assuming this is the note creation screen)
 
-import React, { useState } from 'react';
-import { View, Text, StyleSheet, TextInput, KeyboardAvoidingView, Platform, ScrollView, TouchableOpacity } from 'react-native';
-import { useTheme } from '../context/ThemeContext'; 
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import React, { useState } from 'react';
+import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import CustomButton from '../components/CustomButton';
+import { useTheme } from '../context/ThemeContext';
 
-const NoteCreationScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+const NoteCreationScreen: React.FC = () => {
   const { theme } = useTheme();
   const [noteTitle, setNoteTitle] = useState('');
   const [noteContent, setNoteContent] = useState('');
@@ -15,11 +16,11 @@ const NoteCreationScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const handleSaveNote = () => {
     console.log('Saving Note:', { title: noteTitle, content: noteContent, course: selectedCourse });
     // Logic for saving the note (API call, state update)
-    navigation.goBack(); 
+    router.back(); 
   };
   
   const handleBack = () => {
-    navigation.goBack();
+    router.back();
   };
 
   return (

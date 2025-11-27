@@ -1,10 +1,11 @@
 // app/ReviewNote.tsx
 
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity } from 'react-native';
+import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 // 1. FIXED PATH: Assumes the file is now in 'app/' and 'context/' is a sibling folder
-import { useTheme } from '../context/ThemeContext'; 
 import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useTheme } from '../context/ThemeContext';
 
 // Sample data structure for a Note Card
 interface NoteData {
@@ -34,26 +35,33 @@ const NoteCard: React.FC<{ note: NoteData; onPress: () => void }> = ({ note, onP
             style={[styles.noteCard, { backgroundColor: theme.colors.card }]}
             onPress={onPress}
         >
-            <Text style={styles.noteCardTitle}>{note.title}</Text>
-            <Text style={styles.noteCardDate}>{note.date}</Text>
-            <Text style={styles.noteCardSummary} numberOfLines={2}>
-                {note.summary}
-            </Text>
+            <View style={styles.noteCardIcon}>
+                <Ionicons name="document-text-outline" size={28} color="#FFF" />
+            </View>
+            <View style={styles.noteCardContent}>
+                <Text style={styles.noteCardTitle}>{note.title}</Text>
+                <Text style={styles.noteCardDate}>{note.date}</Text>
+                <Text style={styles.noteCardSummary} numberOfLines={2}>
+                    {note.summary}
+                </Text>
+            </View>
         </TouchableOpacity>
     );
 };
 
-const ReviewNoteScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
+const ReviewNoteScreen: React.FC = () => {
     const { theme } = useTheme();
 
     const goToNoteDetail = (note: NoteData) => {
-        // Navigate to the Note Detail screen (you should create a file app/NoteDetail.tsx)
-        navigation.navigate('NoteDetail', { noteId: note.id, noteTitle: note.title });
+        // Navigate to the Note Detail screen (you should create a file app/Note.tsx)
+        router.push({
+            pathname: '/Note',
+            params: { noteId: note.id, noteTitle: note.title }
+        });
     };
     
     const handleBack = () => {
-        // This leads back to the previous screen (likely Homescreen)
-        navigation.goBack();
+        router.back();
     };
 
     // Filter to get unique courses for "My Courses" section
@@ -75,13 +83,17 @@ const ReviewNoteScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
                 {/* My Courses Section (Similar to Home screen) */}
                 <View style={styles.courseSection}>
                     <Text style={styles.courseSectionTitle}>My Courses</Text>
-                    <Text style={styles.courseSectionSubtitle}>Total {uniqueCourses.length} courses</Text>
+                    <Text style={styles.courseSectionSubtitle}>Total: {uniqueCourses.length} courses</Text>
                     <View style={styles.courseChipsContainer}>
-                        {uniqueCourses.map((course, index) => (
-                            <View key={index} style={[styles.courseChip, { backgroundColor: theme.colors.primary }]}>
-                                <Text style={styles.courseChipText}>{course}</Text>
-                            </View>
-                        ))}
+                        {uniqueCourses.map((course, index) => {
+                            const colors = ['#E75AB7', '#6FDB6F', '#7E69C7', '#FF9B73'];
+                            return (
+                                <View key={index} style={[styles.courseChip, { backgroundColor: colors[index % colors.length] }]}>
+                                    <Ionicons name="close-circle" size={16} color="white" style={{ position: 'absolute', top: 5, right: 5 }} />
+                                    <Text style={styles.courseChipText}>{course}</Text>
+                                </View>
+                            );
+                        })}
                     </View>
                 </View>
 
@@ -132,32 +144,33 @@ const styles = StyleSheet.create({
         fontSize: 16,
         fontWeight: '700',
         color: '#FFF',
+        marginBottom: 4,
     },
     courseSectionSubtitle: {
-        fontSize: 14,
-        color: '#D1D1D1',
-        marginBottom: 10,
+        fontSize: 13,
+        color: '#A1A1A1',
+        marginBottom: 12,
     },
     courseChipsContainer: {
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'flex-start',
+        gap: 10,
     },
     courseChip: {
         width: CARD_SIZE,
         height: CARD_SIZE, 
-        borderRadius: 10,
+        borderRadius: 12,
         justifyContent: 'center',
         alignItems: 'center',
-        marginRight: 10,
-        marginTop: 5,
+        position: 'relative',
     },
     courseChipText: {
         color: '#FFF',
-        fontWeight: '600',
+        fontWeight: '700',
         textAlign: 'center',
-        padding: 5,
-        fontSize: 12,
+        padding: 8,
+        fontSize: 13,
     },
 
     // Notes List
@@ -171,25 +184,39 @@ const styles = StyleSheet.create({
         marginBottom: 10,
     },
     noteCard: {
-        padding: 15,
-        borderRadius: 10,
+        padding: 18,
+        borderRadius: 12,
         marginBottom: 15,
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+    },
+    noteCardIcon: {
+        width: 50,
+        height: 50,
+        borderRadius: 10,
+        backgroundColor: 'rgba(255,255,255,0.1)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginRight: 15,
+    },
+    noteCardContent: {
+        flex: 1,
     },
     noteCardTitle: {
         fontSize: 16,
-        fontWeight: '600',
+        fontWeight: '700',
         color: '#FFF',
+        marginBottom: 4,
     },
     noteCardDate: {
         fontSize: 12,
-        color: '#D1D1D1',
-        alignSelf: 'flex-end',
+        color: '#A1A1A1',
         position: 'absolute',
-        top: 15,
-        right: 15,
+        top: 0,
+        right: 0,
     },
     noteCardSummary: {
-        fontSize: 14,
+        fontSize: 13,
         color: '#D1D1D1',
         marginTop: 5,
     },

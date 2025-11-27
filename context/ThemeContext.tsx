@@ -1,6 +1,7 @@
-// context/ThemeContext.tsx (You should locate this file)
+// context/ThemeContext.tsx
 
-import React, { createContext, useContext, useState } from 'react';
+import type { ReactNode } from 'react';
+import { createContext, useContext, useState } from 'react';
 
 // Define the theme structure (should match what your components expect)
 export interface ThemeColors {
@@ -25,12 +26,12 @@ export interface ThemeContextType {
 // Define your color palettes
 export const Colors: ThemeColors = {
   primary: '#7E69C7', // Purple
-  secondary: '#5B41A0', // Darker Purple
-  background: '#1F1734', // Very dark background
-  card: '#4A4363', // Card/Surface color
+  secondary: '#6FDB6F', // Green for secondary buttons
+  background: '#544471', // Purple background from screenshots
+  card: '#D9D9D9', // Light gray card color
   text: '#FFF', // White text
-  subText: '#D1D1D1', // Grayish white for secondary text
-  inputBg: '#352D4E', // Input field background
+  subText: '#A1A1A1', // Gray for secondary text
+  inputBg: '#D9D9D9', // Input field background (light gray)
 };
 
 // Initial theme object
@@ -39,7 +40,7 @@ const darkTheme = { dark: true, colors: Colors }; // We use the same colors for 
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   // Simple state management example
   const [isDark, setIsDark] = useState(true); // Start with dark theme as per your UI
 

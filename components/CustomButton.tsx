@@ -1,8 +1,8 @@
 // src/components/CustomButton.tsx
 
 import React from 'react';
-import { TouchableOpacity, Text, StyleSheet, ViewStyle, TextStyle } from 'react-native';
-import { useTheme, Colors } from '../context/ThemeContext'; 
+import { Text, TextStyle, TouchableOpacity, ViewStyle } from 'react-native';
+import { useTheme } from '../context/ThemeContext';
 // Adjust path to your ThemeContext
 
 interface CustomButtonProps {
@@ -27,8 +27,8 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   const getStyles = () => {
     let containerStyle: ViewStyle = {
       backgroundColor: theme.colors.primary,
-      paddingVertical: 14,
-      borderRadius: 8,
+      paddingVertical: 16,
+      borderRadius: 10,
       alignItems: 'center',
       justifyContent: 'center',
       marginTop: 10,
@@ -38,13 +38,13 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     let textStyleCombined: TextStyle = {
       color: theme.colors.text,
       fontSize: 16,
-      fontWeight: '600',
+      fontWeight: '700',
     };
 
     if (variant === 'secondary') {
       containerStyle = {
         ...containerStyle,
-        backgroundColor: Colors.secondary, // Assuming secondary is a lighter purple
+        backgroundColor: '#6FDB6F',
       };
     } else if (variant === 'outline') {
       containerStyle = {

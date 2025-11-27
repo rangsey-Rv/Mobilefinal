@@ -1,19 +1,18 @@
-// app/(tabs)/_layout.tsx (Updated)
+// app/(tabs)/_layout.tsx
 
-import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Colors } from '../../context/ThemeContext'; // Adjust path for Colors
+import { Tabs } from 'expo-router';
 
 export default function TabLayout() {
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors.primary, 
-        tabBarInactiveTintColor: Colors.textSecondary,
+        tabBarActiveTintColor: '#7E69C7', 
+        tabBarInactiveTintColor: '#A1A1A1',
         tabBarStyle: {
-          backgroundColor: Colors.cardBackground, 
+          backgroundColor: '#544471', 
           borderTopColor: 'transparent',
-          height: 60, // Adjust height for better look
+          height: 60,
           paddingBottom: 5,
         },
         headerShown: false,
