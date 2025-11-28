@@ -8,13 +8,9 @@ import { useTheme } from '../../context/ThemeContext';
 
 const { width } = Dimensions.get('window');
 
-// 💡 ADD THIS LINE: Define the SPACING variable
-const SPACING = 16; 
-// 💡 Add another variable needed for card layout in Homescreen
-const CARD_WIDTH = (width - SPACING * 3) / 2; // For 2 courses per row
-
-// ... rest of the component code (CourseCard, FeatureButton, Homescreen)
-// ... rest of the component code
+const SPACING = 16;
+// For 3 cards per row: subtract total horizontal spacing, divide by 3
+const CARD_WIDTH = (width - SPACING * 4) / 3;
 
 const CourseCard: React.FC<{ title: string; color?: string }> = ({ title, color }) => {
   const { theme } = useTheme();
@@ -26,18 +22,22 @@ const CourseCard: React.FC<{ title: string; color?: string }> = ({ title, color 
   );
 };
 
-const FeatureButton: React.FC<{ title: string; subtitle: string; icon: keyof typeof Ionicons.glyphMap; onPress: () => void }> = ({ title, subtitle, icon, onPress }) => {
+const FeatureButton: React.FC<{
+  title: string;
+  subtitle: string;
+  icon: keyof typeof Ionicons.glyphMap;
+  onPress: () => void;
+}> = ({ title, subtitle, icon, onPress }) => {
   const { theme } = useTheme();
   return (
     <TouchableOpacity style={[styles.featureButton, { backgroundColor: theme.colors.card }]} onPress={onPress}>
       <View style={styles.featureIconContainer}>
-        {/* Placeholder for actual icon/image */}
-        <Ionicons name={icon} size={28} color={theme.colors.text} /> 
+        <Ionicons name={icon} size={28} color={theme.colors.text} />
       </View>
       <View style={styles.featureTextContainer}>
-        <Text style={styles.featureTitle}>{title}</Text>
+        <Text style={[styles.featureTitle, { color: theme.colors.text }]}>{title}</Text>
         <TouchableOpacity onPress={onPress} style={styles.letGoButton}>
-          <Text style={styles.letGoText}>{subtitle}</Text>
+          <Text style={[styles.letGoText, { color: theme.colors.text }]}>{subtitle}</Text>
           <Ionicons name="arrow-forward-outline" size={14} color={theme.colors.text} />
         </TouchableOpacity>
       </View>
@@ -49,60 +49,37 @@ const FeatureButton: React.FC<{ title: string; subtitle: string; icon: keyof typ
 const Homescreen: React.FC = () => {
   const { theme } = useTheme();
 
-  // Navigation handlers using Expo Router
   const goToGenerate = () => router.push('/AI');
   const goToQuizTime = () => router.push('/Quiz');
   const goToCreateNote = () => router.push('/Note');
-  const goToReview = () => router.push('/ReviewNote'); 
+  const goToReview = () => router.push('/ReviewNote');
 
   return (
     <View style={[styles.container, { backgroundColor: theme.colors.background }]}>
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        
         {/* Header */}
         <View style={styles.header}>
           <View style={styles.userInfo}>
-            {/*  - Placeholder for Avatar */}
-            <View style={styles.avatarPlaceholder} /> 
-            <Text style={styles.welcomeText}>Welcome, **Student!**</Text>
+            <View style={styles.avatarPlaceholder} />
+            <Text style={[styles.welcomeText, { color: theme.colors.text }]}>Welcome, **Student!**</Text>
           </View>
           <Ionicons name="notifications-outline" size={24} color={theme.colors.text} />
         </View>
 
-        {/* Feature Buttons Section */}
+        {/* Feature Buttons */}
         <View style={styles.featuresSection}>
-          <FeatureButton 
-            title="Generate with AI" 
-            subtitle="let's go" 
-            icon="bulb-outline" 
-            onPress={goToGenerate} 
-          />
-          <FeatureButton 
-            title="Quiz Time" 
-            subtitle="let's go" 
-            icon="timer-outline" 
-            onPress={goToQuizTime} 
-          />
-          <FeatureButton 
-            title="Create Note" 
-            subtitle="+ create" 
-            icon="create-outline" 
-            onPress={goToCreateNote} 
-          />
-          <FeatureButton 
-            title="Review Note" 
-            subtitle="+ review" 
-            icon="book-outline" 
-            onPress={goToReview} 
-          />
+          <FeatureButton title="Generate with AI" subtitle="let's go" icon="bulb-outline" onPress={goToGenerate} />
+          <FeatureButton title="Quiz Time" subtitle="let's go" icon="timer-outline" onPress={goToQuizTime} />
+          <FeatureButton title="Create Note" subtitle="+ create" icon="create-outline" onPress={goToCreateNote} />
+          <FeatureButton title="Review Note" subtitle="+ review" icon="book-outline" onPress={goToReview} />
         </View>
 
         {/* My Courses Section */}
         <View style={styles.section}>
           <View style={styles.sectionHeader}>
             <View>
-              <Text style={styles.sectionTitle}>My Courses</Text>
-              <Text style={styles.sectionSubtitle}>Total: 4 courses</Text>
+              <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>My Courses</Text>
+              <Text style={[styles.sectionSubtitle, { color: theme.colors.subText }]}>Total: 4 courses</Text>
             </View>
             <TouchableOpacity>
               <Ionicons name="create-outline" size={24} color={theme.colors.text} />
@@ -112,27 +89,27 @@ const Homescreen: React.FC = () => {
             <CourseCard title="Intro to AI" color="#E75AB7" />
             <CourseCard title="Intro to AI" color="#6FDB6F" />
             <CourseCard title="Intro to AI" color="#7E69C7" />
+            {/* Add more CourseCard components as needed */}
           </View>
           <TouchableOpacity style={styles.addCourseButton}>
-            <Text style={styles.addCourseText}>+ join new course</Text>
+            <Text style={[styles.addCourseText, { color: theme.colors.primary }]}>+ join new course</Text>
           </TouchableOpacity>
         </View>
-        
+
         {/* Upcoming Deadlines Section */}
         <View style={styles.section}>
-          <Text style={styles.sectionTitle}>Upcoming Deadlines</Text>
+          <Text style={[styles.sectionTitle, { color: theme.colors.text }]}>Upcoming Deadlines</Text>
           <View style={[styles.deadlineCard, { backgroundColor: theme.colors.card }]}>
-            <Text style={styles.deadlineTitle}>Essay on Newton's Law</Text>
-            <Text style={styles.deadlineSubtitle}>11:59 pm</Text>
-            <Text style={styles.dueDate}>Due Date: **21/09/2025**</Text>
+            <Text style={[styles.deadlineTitle, { color: theme.colors.text }]}>Essay on Newton's Law</Text>
+            <Text style={[styles.deadlineSubtitle, { color: theme.colors.subText }]}>11:59 pm</Text>
+            <Text style={[styles.dueDate, { color: theme.colors.text }]}>Due Date: 21/09/2025</Text>
           </View>
           <View style={[styles.deadlineCard, { backgroundColor: theme.colors.card }]}>
-            <Text style={styles.deadlineTitle}>Quiz on Data Structure</Text>
-            <Text style={styles.deadlineSubtitle}>11:59 pm</Text>
-            <Text style={styles.dueDate}>Due Date: **21/09/2025**</Text>
+            <Text style={[styles.deadlineTitle, { color: theme.colors.text }]}>Quiz on Data Structure</Text>
+            <Text style={[styles.deadlineSubtitle, { color: theme.colors.subText }]}>11:59 pm</Text>
+            <Text style={[styles.dueDate, { color: theme.colors.text }]}>Due Date: 21/09/2025</Text>
           </View>
         </View>
-
       </ScrollView>
     </View>
   );
@@ -144,8 +121,8 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: SPACING,
-    paddingTop: 50, // Adjust for status bar/notch
-    paddingBottom: 100, // Space for the tab bar
+    paddingTop: 50,
+    paddingBottom: 100,
   },
   header: {
     flexDirection: 'row',
@@ -168,7 +145,6 @@ const styles = StyleSheet.create({
   },
   welcomeText: {
     fontSize: 17,
-    color: '#FFF',
     fontWeight: '400',
   },
   featuresSection: {
@@ -180,6 +156,7 @@ const styles = StyleSheet.create({
     padding: 18,
     borderRadius: 15,
     marginBottom: 12,
+    // shadow / elevation
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
@@ -201,7 +178,6 @@ const styles = StyleSheet.create({
   featureTitle: {
     fontSize: 17,
     fontWeight: '700',
-    color: '#FFF',
     marginBottom: 4,
   },
   letGoButton: {
@@ -214,11 +190,11 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   letGoText: {
-    color: '#FFF',
     fontSize: 13,
     fontWeight: '600',
     marginRight: 4,
   },
+
   section: {
     marginBottom: 30,
   },
@@ -231,27 +207,26 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: '#FFF',
     marginBottom: 4,
   },
   sectionSubtitle: {
     fontSize: 13,
-    color: '#A1A1A1',
   },
+
   coursesGrid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     justifyContent: 'space-between',
     marginBottom: 15,
   },
+
   courseCard: {
     width: CARD_WIDTH,
-    height: CARD_WIDTH * 0.85, 
+    height: CARD_WIDTH * 0.85,
     borderRadius: 12,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: SPACING,
-    position: 'relative',
   },
   courseCardIcon: {
     position: 'absolute',
@@ -265,6 +240,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
     padding: 10,
   },
+
   addCourseButton: {
     alignItems: 'center',
     paddingVertical: 10,
@@ -274,9 +250,9 @@ const styles = StyleSheet.create({
     borderStyle: 'dashed',
   },
   addCourseText: {
-    color: '#7E69C7',
     fontWeight: '600',
   },
+
   deadlineCard: {
     padding: 18,
     borderRadius: 12,
@@ -287,19 +263,16 @@ const styles = StyleSheet.create({
   deadlineTitle: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#FFF',
     marginBottom: 4,
   },
   deadlineSubtitle: {
     fontSize: 13,
-    color: '#A1A1A1',
     marginBottom: 8,
   },
   dueDate: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#FFF',
-  }
+  },
 });
 
 export default Homescreen;
